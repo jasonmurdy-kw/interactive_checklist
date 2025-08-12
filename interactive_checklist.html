@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Transaction Checklists</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #BA0C2F; /* KW Red Accent */
+        }
+
+        h1 {
+            color: #333333; /* KW Dark Grey */
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        /* Print Button */
+        #printButton {
+            display: block;
+            margin: 0 auto 25px auto;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #BA0C2F; /* KW Red */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        #printButton:hover {
+            background-color: #9e0a28; /* Darker KW Red */
+        }
+
+        /* Checklist Styles */
+        .checklist-category {
+            margin-bottom: 10px;
+        }
+
+        .toggle-button {
+            background-color: #f0f0f0;
+            color: #333333;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: 1px solid #ddd;
+            text-align: left;
+            outline: none;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toggle-button:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .toggle-button.active {
+            background-color: #BA0C2F; /* KW Red */
+            color: #ffffff;
+            border-color: #BA0C2F;
+        }
+
+        .toggle-button .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-button.active .arrow {
+            transform: rotate(90deg);
+        }
+
+        .checklist-content {
+            padding: 0 18px;
+            background-color: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+            border-left: 1px solid #eee;
+            border-right: 1px solid #eee;
+        }
+        
+        .checklist-content div {
+            margin: 15px 0;
+            padding-left: 5px;
+        }
+        
+        .checklist-content h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #333333;
+            border-bottom: 2px solid #BA0C2F; /* KW Red underline */
+            padding-bottom: 8px;
+        }
+
+        /* Custom Checkbox Styles */
+        .checklist-item {
+            display: block;
+            position: relative;
+            padding-left: 35px;
+            cursor: pointer;
+            font-size: 16px;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Hide the browser's default checkbox */
+        .checklist-item input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        /* Create a custom checkbox */
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 22px;
+            width: 22px;
+            background-color: #eee;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            transition: background-color 0.2s ease;
+        }
+
+        .checklist-item:hover input ~ .checkmark {
+            background-color: #ccc;
+        }
+
+        /* When the checkbox is checked, add a red background */
+        .checklist-item input:checked ~ .checkmark {
+            background-color: #BA0C2F;
+            border-color: #BA0C2F;
+        }
+
+        /* Create the checkmark/indicator (hidden when not checked) */
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        /* Show the checkmark when checked */
+        .checklist-item input:checked ~ .checkmark:after {
+            display: block;
+        }
+
+        /* Style the checkmark/indicator */
+        .checklist-item .checkmark:after {
+            left: 7px;
+            top: 3px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 3px 3px 0;
+            -webkit-transform: rotate(45deg);
+            -ms-transform: rotate(45deg);
+            transform: rotate(45deg);
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+                margin: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border: none;
+                width: 100%;
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .toggle-button, #printButton {
+                display: none;
+            }
+
+            .checklist-content {
+                max-height: none !important;
+                padding: 0;
+                display: block !important;
+                border: none;
+            }
+            
+            h1 {
+                text-align: center;
+                font-size: 24pt;
+            }
+
+            h3 {
+                font-size: 16pt;
+                border-color: #333;
+            }
+
+            .checklist-item {
+                font-size: 12pt;
+                padding-left: 0; /* Remove padding for print */
+            }
+
+            .checkmark {
+                display: none; /* Hide custom checkbox for print */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Real Estate Transaction Checklists</h1>
+    <button id="printButton" onclick="window.print()">Print Checklists</button>
+
+    <!-- Residential Listing Checklist -->
+    <div class="checklist-category">
+        <button class="toggle-button">Residential Listing Checklist <span class="arrow">▶</span></button>
+        <div class="checklist-content">
+            <h3>Listed</h3>
+            <div id="rl-listed"></div>
+            <h3>Under Contract</h3>
+            <div id="rl-under-contract"></div>
+            <h3>Closed</h3>
+            <div id="rl-closed"></div>
+        </div>
+    </div>
+
+    <!-- Residential Purchase Checklist -->
+    <div class="checklist-category">
+        <button class="toggle-button">Residential Purchase Checklist <span class="arrow">▶</span></button>
+        <div class="checklist-content">
+            <h3>Consultation</h3>
+            <div id="rp-consultation"></div>
+            <h3>Under Contract</h3>
+            <div id="rp-under-contract"></div>
+        </div>
+    </div>
+    
+    <!-- Residential Lease - Tenant Checklist -->
+    <div class="checklist-category">
+        <button class="toggle-button">Residential Lease - Tenant Checklist <span class="arrow">▶</span></button>
+        <div class="checklist-content">
+            <h3>Under Contract</h3>
+            <div id="rlt-under-contract"></div>
+            <h3>Closed</h3>
+            <div id="rlt-closed"></div>
+        </div>
+    </div>
+
+    <!-- Residential Lease - Landlord Checklist -->
+    <div class="checklist-category">
+        <button class="toggle-button">Residential Lease - Landlord Checklist <span class="arrow">▶</span></button>
+        <div class="checklist-content">
+            <h3>Listed</h3>
+            <div id="rll-listed"></div>
+             <h3>Under Contract</h3>
+            <div id="rll-under-contract"></div>
+            <h3>Closed</h3>
+            <div id="rll-closed"></div>
+        </div>
+    </div>
+    
+    <!-- Commercial Purchase Checklist -->
+    <div class="checklist-category">
+        <button class="toggle-button">Commercial Purchase Checklist <span class="arrow">▶</span></button>
+        <div class="checklist-content">
+            <h3>Consultation</h3>
+            <div id="cp-consultation"></div>
+            <h3>Under Contract</h3>
+            <div id="cp-under-contract"></div>
+            <h3>Closed</h3>
+            <div id="cp-closed"></div>
+        </div>
+    </div>
+
+    <!-- Commercial Listing Checklist -->
+    <div class="checklist-category">
+        <button class="toggle-button">Commercial Listing Checklist <span class="arrow">▶</span></button>
+        <div class="checklist-content">
+            <h3>Listed</h3>
+            <div id="cl-listed"></div>
+            <h3>Under Contract</h3>
+            <div id="cl-under-contract"></div>
+            <h3>Closed</h3>
+            <div id="cl-closed"></div>
+        </div>
+    </div>
+    
+    <!-- Commercial Lease - Tenant Checklist -->
+    <div class="checklist-category">
+        <button class="toggle-button">Commercial Lease - Tenant Checklist <span class="arrow">▶</span></button>
+        <div class="checklist-content">
+            <h3>Under Contract</h3>
+            <div id="clt-under-contract"></div>
+            <h3>Closed</h3>
+            <div id="clt-closed"></div>
+        </div>
+    </div>
+
+    <!-- Commercial Lease - Landlord Checklist -->
+    <div class="checklist-category">
+        <button class="toggle-button">Commercial Lease - Landlord Checklist <span class="arrow">▶</span></button>
+        <div class="checklist-content">
+            <h3>Listed</h3>
+            <div id="cll-listed"></div>
+            <h3>Under Contract</h3>
+            <div id="cll-under-contract"></div>
+            <h3>Closed</h3>
+            <div id="cll-closed"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // This script runs after the entire HTML document has been loaded,
+    // ensuring that all elements are available for manipulation.
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // --- HELPER FUNCTION TO CREATE CHECKLIST ITEMS ---
+        function createChecklistItem(id, labelText) {
+            const label = document.createElement('label');
+            label.className = 'checklist-item';
+            
+            const input = document.createElement('input');
+            input.type = 'checkbox';
+            input.id = id;
+            label.setAttribute('for', id);
+
+            const span = document.createElement('span');
+            span.className = 'checkmark';
+            
+            label.appendChild(input);
+            label.appendChild(span);
+            label.appendChild(document.createTextNode(labelText));
+            
+            return label;
+        }
+
+        // --- DATA FOR CHECKLISTS ---
+        const checklists = {
+            rl: {
+                listed: [
+                    "RECO Info Quide",
+                    "Listing Agreement Seller Designated Representation Agreement Authority to Offer for Sale (Form 271)",
+                    "MLS Data Information Forms OR draft MLS listing signed",
+                    "Individual OR Coporate ID Info Record (FINTRAC)",
+                    "Individual OR Coporate ID Info Record (FINTRAC) Client 2"
+                ],
+                underContract: [
+                    "Offer Summary Document Form 801",
+                    "Agreement of Purchase and Sale Residential",
+                    "Schedule to Agreement of Purchase and Sale",
+                    "Confirmation of Co-operation and Representation (Form 320)",
+                    "Deposit Cheque Receipt",
+                    "Transaction Information Sheet",
+                    "MLS Printout",
+                    "Amendment to Agreement of Purchase and Sale (Form 120)",
+                    "Notice of Fulfillment of Condition (Form 124)",
+                    "Waiver (Form 123)"
+                ],
+                closed: [
+                    "Commission Confirmation Sheet (uploaded by office)",
+                    "Open Trade Copy Uploaded by office",
+                    "Commission Invoice from Other Broker",
+                    "Closed Trade Copy",
+                    "Referral Agreement (Form 641) Incoming",
+                    "Referral Commission Invoice"
+                ]
+            },
+            rp: {
+                consultation: [
+                    "RECO info Guide",
+                    "Buyer Designated Representation Agreement - Authority for Purchase or Lease (Form 371)",
+                    "Individual OR Coporate ID Info Record (FINTRAC)",
+                    "Individual OR Coporate ID Info Record (FINTRAC) Client 2"
+                ],
+                underContract: [
+                    "Agreement of Purchase and Sale Residential",
+                    "Schedule (If Applicable)",
+                    "Confirmation of Co-operation and Representation (Form 320)",
+                    "Deposit Cheque Receipt from Listing Brokerage",
+                    "FINTRAC - Receipt Of Funds Record",
+                    "MLS Full Member Listing PDF",
+                    "Transaction Information Sheet"
+                ]
+            },
+            rlt: {
+                underContract: [
+                    "RECO Guide",
+                    "Tenant Representation Agreement (Form 372)",
+                    "Agreement to Lease (Form 400)",
+                    "Schedule B - Agreement to Lease (Form 401)",
+                    "Confirmation of Co-Operation (Form 320)",
+                    "Deposit Cheque Receipt",
+                    "All documents collected and submitted to landlord for application",
+                    "MLS Full Member Listing",
+                    "Residential Tenancy Agreement (Standard Form of Lease) Ontario"
+                ],
+                closed: [
+                    "Commission Confirmation Sheet",
+                    "Closed Trade Copy - Signed",
+                    "Open Trade Copy - Uploaded by Office"
+                ]
+            },
+            rll: {
+                listed: [
+                    "RECO Guide",
+                    "Listing Agreement Landlord Representation Agreement Authority to Offer for Lease (Form 272)",
+                    "MLS Data Form"
+                ],
+                underContract: [
+                    "Agreement to Lease Residential (Form 401)",
+                    "Schedule B Agreement to Lease (Form 401)",
+                    "Confirmation of Cooperation and Representation (Form 324)",
+                    "Deposit Cheque Receipt",
+                    "Residential Tenancy Agreement (Standard Form of Lease) Ontario"
+                ],
+                closed: [
+                    "Commission Confirmation Sheet",
+                    "Closed Trade Copy - Signed",
+                    "Open Trade Copy - Uploaded by office"
+                ]
+            },
+            cp: {
+                consultation: [
+                    "Commercial RECO Info Guide",
+                    "Buyer Designated Representation Agreement - Authority for Purchase or Lease (Form 96)",
+                    "Individual OR Corporate ID Info Record (FINTRAC)",
+                    "Individual OR Corporate ID Info Record (FINTRAC) Client 2",
+                    "ARTICLES OF INCORPORATION"
+                ],
+                underContract: [
+                    "Confirmation of Co-operation and Representation (Form 320)",
+                    "Commercial Agreement of Purchase and Sale - Residential",
+                    "Schedule B to Commercial Agreement of Purchase and Sale (Form 560)",
+                    "FINTRAC - Receipt Of Funds Record",
+                    "Deposit Cheque Receipt from Listing Brokerage",
+                    "MLS Full Member Listing PDF",
+                    "Transaction Information Sheet"
+                ],
+                closed: [
+                    "Commission Confirmation Sheet (uploaded by office)",
+                    "Open Trade Copy Uploaded by office",
+                    "Closed Trade Copy",
+                    "Referral Agreement (Form 641) Incoming",
+                    "Referral Commission Invoice"
+                ]
+            },
+            cl: {
+                listed: [
+                    "RECO info Guide (Commercial)",
+                    "Commercial Listing Agreement - Seller Designated Representation Agreement Authority to Offer for Sale (Form 520)",
+                    "Individual OR Corporate ID Info Record (FINTRAC)",
+                    "Individual OR Corporate ID Info Record (FINTRAC) Client 2",
+                    "ARTICLES OF INCORPORATION",
+                    "MLS Data Information Form",
+                    "MLS REALTOR FULL Printout"
+                ],
+                underContract: [
+                    "Confirmation of Co-operation and Representation (Form 320)",
+                    "Commercial Agreement of Purchase and Sale - Residential",
+                    "Schedule B to Agreement of Purchase and Sale (Form 505)",
+                    "Deposit Cheque Receipt",
+                    "FINTRAC - Receipt of Funds",
+                    "MLS Full Member Listing PDF",
+                    "Transaction Information Sheet"
+                ],
+                closed: [
+                    "Commission Confirmation Sheet (uploaded by office)",
+                    "Open Trade Copy - Uploaded by office",
+                    "Closed Trade Copy",
+                    "Referral Agreement (Form 641) Incoming",
+                    "Referral Commission Invoice"
+                ]
+            },
+            clt: {
+                underContract: [
+                    "Reco info Guide",
+                    "Tenant Representation Agreement - Commercial (Form 546)",
+                    "Commercial Lease Agreement - Long Form",
+                    "Deposit Cheque Receipt",
+                    "Confirmation of Co-operation (Form 324)",
+                    "MLS Full Member Listing",
+                    "Mutual Release - Commercial Lease (Form 502)",
+                    "Tenant Designated Representation Agreement - Commercial (Form 597)",
+                    "All required documents sent to Landlord for Tenancy"
+                ],
+                closed: [
+                    "Open Trade Copy Uploaded by office",
+                    "Commission invoice from Other Broker",
+                    "Referral Agreement (Form 541)",
+                    "Referral Commission Invoice"
+                ]
+            },
+            cll: {
+                listed: [
+                    "Listing Agreement - Commercial - Landlord Representation Agreement (Form 525)",
+                    "Reco Info Guide",
+                    "Schedule Listing Agreement - Commercial - Landlord",
+                    "Amendment to Listing Agreement - Commercial - Authority to Offer for Lease (Form 527)",
+                    "Cancellation of Listing Agreement (Form 526)",
+                    "Suspension of Listing Agreement Commercial - Lease (Form 525)",
+                    "MLS Property Information Form",
+                    "MLS Printout"
+                ],
+                underContract: [
+                    "Agreement to Lease Commercial - Long Form (Form 510)",
+                    "Schedule Agreement to Lease - Commercial",
+                    "Schedule B",
+                    "Confirmation of Co-operation (Form 324)",
+                    "Deposit Cheque Receipt",
+                    "All required documents sent to Landlord for Tenancy",
+                    "Mutual Release - Commercial Lease (Form 582)"
+                ],
+                closed: [
+                    "Open Trade Copy Uploaded by office",
+                    "Commission Invoice to Lawyer (Office to Upload)",
+                    "Commission Invoice from Other Broker",
+                    "Referral Agreement (Form 641)",
+                    "Referral Commission Invoice"
+                ]
+            }
+        };
+        
+        // --- DYNAMICALLY POPULATE ALL CHECKLISTS ---
+        // Residential Listing
+        checklists.rl.listed.forEach((item, i) => document.getElementById('rl-listed').appendChild(createChecklistItem(`rl-l-${i}`, item)));
+        checklists.rl.underContract.forEach((item, i) => document.getElementById('rl-under-contract').appendChild(createChecklistItem(`rl-uc-${i}`, item)));
+        checklists.rl.closed.forEach((item, i) => document.getElementById('rl-closed').appendChild(createChecklistItem(`rl-cl-${i}`, item)));
+        
+        // Residential Purchase
+        checklists.rp.consultation.forEach((item, i) => document.getElementById('rp-consultation').appendChild(createChecklistItem(`rp-co-${i}`, item)));
+        checklists.rp.underContract.forEach((item, i) => document.getElementById('rp-under-contract').appendChild(createChecklistItem(`rp-uc-${i}`, item)));
+
+        // Residential Lease Tenant
+        checklists.rlt.underContract.forEach((item, i) => document.getElementById('rlt-under-contract').appendChild(createChecklistItem(`rlt-uc-${i}`, item)));
+        checklists.rlt.closed.forEach((item, i) => document.getElementById('rlt-closed').appendChild(createChecklistItem(`rlt-cl-${i}`, item)));
+
+        // Residential Lease Landlord
+        checklists.rll.listed.forEach((item, i) => document.getElementById('rll-listed').appendChild(createChecklistItem(`rll-l-${i}`, item)));
+        checklists.rll.underContract.forEach((item, i) => document.getElementById('rll-under-contract').appendChild(createChecklistItem(`rll-uc-${i}`, item)));
+        checklists.rll.closed.forEach((item, i) => document.getElementById('rll-closed').appendChild(createChecklistItem(`rll-cl-${i}`, item)));
+
+        // Commercial Purchase
+        checklists.cp.consultation.forEach((item, i) => document.getElementById('cp-consultation').appendChild(createChecklistItem(`cp-co-${i}`, item)));
+        checklists.cp.underContract.forEach((item, i) => document.getElementById('cp-under-contract').appendChild(createChecklistItem(`cp-uc-${i}`, item)));
+        checklists.cp.closed.forEach((item, i) => document.getElementById('cp-closed').appendChild(createChecklistItem(`cp-cl-${i}`, item)));
+
+        // Commercial Listing
+        checklists.cl.listed.forEach((item, i) => document.getElementById('cl-listed').appendChild(createChecklistItem(`cl-l-${i}`, item)));
+        checklists.cl.underContract.forEach((item, i) => document.getElementById('cl-under-contract').appendChild(createChecklistItem(`cl-uc-${i}`, item)));
+        checklists.cl.closed.forEach((item, i) => document.getElementById('cl-closed').appendChild(createChecklistItem(`cl-cl-${i}`, item)));
+
+        // Commercial Lease Tenant
+        checklists.clt.underContract.forEach((item, i) => document.getElementById('clt-under-contract').appendChild(createChecklistItem(`clt-uc-${i}`, item)));
+        checklists.clt.closed.forEach((item, i) => document.getElementById('clt-closed').appendChild(createChecklistItem(`clt-cl-${i}`, item)));
+        
+        // Commercial Lease Landlord
+        checklists.cll.listed.forEach((item, i) => document.getElementById('cll-listed').appendChild(createChecklistItem(`cll-l-${i}`, item)));
+        checklists.cll.underContract.forEach((item, i) => document.getElementById('cll-under-contract').appendChild(createChecklistItem(`cll-uc-${i}`, item)));
+        checklists.cll.closed.forEach((item, i) => document.getElementById('cll-closed').appendChild(createChecklistItem(`cll-cl-${i}`, item)));
+    
+        // --- TOGGLE FUNCTIONALITY ---
+        const toggles = document.getElementsByClassName("toggle-button");
+        for (let i = 0; i < toggles.length; i++) {
+            toggles[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                const content = this.nextElementSibling;
+                if (content.style.maxHeight){
+                    content.style.maxHeight = null;
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                } 
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
